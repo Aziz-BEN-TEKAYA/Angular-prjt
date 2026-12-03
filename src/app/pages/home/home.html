@@ -11,7 +11,8 @@
     <th>date</th>
     <th>address</th>
     <th>Available places</th>
-    <th>Participate</th></tr>
+    <th>Participate</th>
+    <th>Détails</th></tr>
   <!--boucle For-->
   @for (conference of listConferences; track conference.id)
   {
@@ -30,6 +31,10 @@
                   (click)="participate(conference)" >
             participate
           </button>
+        </td>
+        <td>
+          <!--navigation vers /conference/:id-->
+          <a class="btn btn-sm btn-primary" [routerLink]="['/conference', conference.id]">Détails</a>
         </td>
       </tr>
     }}

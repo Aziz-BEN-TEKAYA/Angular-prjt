@@ -1,0 +1,39 @@
+<section class="container py-5">
+  @if (conference) {
+    <div class="card shadow-sm">
+      <div class="row g-0">
+        <div class="col-md-5">
+          <img [src]="conference.picture" class="img-fluid rounded-start w-100" [alt]="conference.title">
+        </div>
+        <div class="col-md-7">
+          <div class="card-body">
+            <h2 class="card-title">{{ conference.title }}</h2>
+            <p class="card-text">{{ conference.description }}</p>
+            <ul class="list-unstyled text-secondary">
+              <li class="mb-1"><strong>Adresse :</strong> {{ conference.address }}</li>
+              <li class="mb-1"><strong>Date :</strong> {{ conference.date }}</li>
+              <li><strong>Places disponibles :</strong> {{ conference.nbr_Max - conference.nbr_Participation }} / {{ conference.nbr_Max }}</li>
+            </ul>
+
+            @if (conference.organizers && conference.organizers.length > 0) {
+              <h5 class="mt-4">Organisateurs</h5>
+              <ul class="list-group mb-3">
+                @for (org of conference.organizers; track org.id) {
+                  <li class="list-group-item">
+                    <strong>{{ org.name }}</strong> – {{ org.university }}<br>
+                    <small class="text-secondary">{{ org.email }}</small>
+                  </li>
+                }
+              </ul>
+            }
+
+            <a routerLink="/home" class="btn btn-outline-secondary">Retour</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-warning">Conférence introuvable.</div>
+    <a routerLink="/home" class="btn btn-outline-secondary">Retour</a>
+  }
+</section>
